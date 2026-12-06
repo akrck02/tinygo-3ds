@@ -294,6 +294,14 @@ func pathsToOverride(goMinor int, needsSyscallPackage bool) map[string]bool {
 		paths["unicode/utf8/"] = false
 	}
 
+	if goMinor >= 27 {
+		// Go 1.27 dropped the purego variant of hash/maphash and always hashes
+		// with the runtime's map hasher, which TinyGo does not have. TinyGo
+		// provides the package with Go 1.26's portable hash functions.
+		paths["hash/"] = true
+		paths["hash/maphash/"] = false
+	}
+
 	return paths
 }
 
