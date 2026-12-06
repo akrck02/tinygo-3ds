@@ -21,7 +21,7 @@ jobs:
   linux:
     runs-on: ubuntu-latest
     container:
-      image: golang:1.27-alpine
+      image: golang:1.27.4-alpine
     outputs:
       version: ${{ steps.version.outputs.version }}
     steps:
@@ -130,7 +130,7 @@ jobs:
       - name: Install Go
         uses: actions/setup-go@v6
         with:
-          go-version: '1.27.0'
+          go-version: '1.27.4'
       - name: Download the Linux release
         uses: actions/download-artifact@v8
         with:
@@ -170,7 +170,7 @@ jobs:
       - name: Install Go
         uses: actions/setup-go@v6
         with:
-          go-version: '1.27.0'
+          go-version: '1.27.4'
           cache: true
       - name: Restore LLVM source cache
         uses: actions/cache/restore@v5
@@ -253,7 +253,7 @@ jobs:
       - name: Install Go
         uses: actions/setup-go@v6
         with:
-          go-version: '1.27.0'
+          go-version: '1.27.4'
           cache: true
       - name: Restore cached LLVM source
         uses: actions/cache/restore@v5
