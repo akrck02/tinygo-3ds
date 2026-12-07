@@ -149,9 +149,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-14, macos-15-intel]
+        os: [macos-15, macos-15-intel]
         include:
-          - os: macos-14
+          - os: macos-15
             goarch: arm64
           - os: macos-15-intel
             goarch: amd64
